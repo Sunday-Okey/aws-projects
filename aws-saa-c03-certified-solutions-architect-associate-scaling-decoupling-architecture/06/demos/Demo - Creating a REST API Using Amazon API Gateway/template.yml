@@ -1,0 +1,130 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Resources:
+  # Lambda Execution Roles
+  LambdaExecutionRole:
+    Type: "AWS::IAM::Role"
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: "Allow"
+            Principal:
+              Service: "lambda.amazonaws.com"
+            Action: "sts:AssumeRole"
+      Policies:
+        - PolicyName: "QuoteLambdaFunctionPolicy"
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: "Allow"
+                Action:
+                  - "logs:CreateLogGroup"
+                  - "logs:CreateLogStream"
+                  - "logs:PutLogEvents"
+                Resource: "arn:aws:logs:*:*:*"
+
+  # Lambda Functions
+  QuoteLambdaFunction:
+    Type: "AWS::Lambda::Function"
+    Properties:
+      FunctionName: "QuoteFunction"
+      Handler: "index.lambda_handler"
+      Runtime: "python3.12"
+      Role: !GetAtt LambdaExecutionRole.Arn
+      Code:
+        ZipFile: |
+          import boto3
+          from botocore.exceptions import ClientError
+          import http.client
+          import json
+          import os
+          import logging
+
+          # Creating logger
+          logger = logging.getLogger(__name__)
+
+          # Setting the threshold of logger to INFO
+          logger.setLevel(logging.INFO)
+
+          def lambda_handler(event, context):
+              logger.info(f"Event => {event}")
+
+              try:
+                  # Get a random quote from the internet
+                  conn = http.client.HTTPSConnection("zenquotes.io")
+                  conn.request("GET", "/api/random")
+                  response = conn.getresponse()
+
+                  if response.status == 200:
+                      data = json.loads(response.read().decode())
+                      quote = data[0]["q"]
+                      author = data[0]["a"]
+
+                      # Return the quote in the response
+                      return {"quote": quote, "author": author}
+                  else:
+                      # Handle any potential errors
+                      return {"body": f"Failed to fetch a quote. Error code: {response.status}"}
+
+              except:
+                  return("An exception occurred")
+      Timeout: 30
+      MemorySize: 256
+
+  # SQS Queue
+  ApiGatewayQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: ApiGatewayQueue
+      MessageRetentionPeriod: 345600 # 4 days
+
+  # IAM Resources
+  MyApiGatewayLoggingRole:
+    Type: "AWS::IAM::Role"
+    Properties:
+      RoleName: OurApiGatewayToCloudWatchLogsRole
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: apigateway.amazonaws.com
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: ApiGatewayCloudWatchLogsPolicy
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action:
+                  - logs:CreateLogGroup
+                  - logs:CreateLogStream
+                  - logs:DescribeLogGroups
+                  - logs:DescribeLogStreams
+                  - logs:GetLogEvents
+                  - logs:PutLogEvents
+                  - logs:FilterLogEvents
+                Resource: "*"
+
+  MyApiGatewaySqsRole:
+    Type: "AWS::IAM::Role"
+    Properties:
+      RoleName: AmazonApiGatewayToSqs
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: apigateway.amazonaws.com
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: AllowSqsPolicy
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action:
+                  - sqs:GetQueueUrl
+                  - sqs:SendMessage
+                  - sqs:GetQueueAttributes
+                Resource: !GetAtt ApiGatewayQueue.Arn

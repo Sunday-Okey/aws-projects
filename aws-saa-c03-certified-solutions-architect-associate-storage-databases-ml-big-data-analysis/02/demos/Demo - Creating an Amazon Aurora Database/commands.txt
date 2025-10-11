@@ -1,0 +1,65 @@
+----------------------
+- install psql cliet -
+----------------------
+sudo dnf install postgresql15.x86_64 -y
+
+
+--------------------------
+- setting admin password -
+--------------------------
+admin_password=$(aws secretsmanager get-secret-value \
+    --secret-id "secret-id" \
+    --query SecretString \
+    --output text | jq -r '.password')
+
+
+------------------------------
+- connecting to the database -
+------------------------------
+PGPASSWORD=$admin_password psql -h YOUR_AURORA_WRITER_ENDPOINT \
+-U postgres \
+-d pluralsight
+
+
+----------------
+- create query -
+----------------
+CREATE TABLE employees (
+    employee_id SERIAL PRIMARY KEY,
+    first_name VARCHAR(50),
+    last_name VARCHAR(50),
+    email VARCHAR(100),
+    hire_date DATE
+);
+
+----------------
+- insert query -
+----------------
+INSERT INTO employees (first_name, last_name, email, hire_date) 
+VALUES 
+('John', 'Doe', 'john.doe@example.com', '2023-10-01'),
+('Jane', 'Smith', 'jane.smith@example.com', '2023-08-15'),
+('Alice', 'Brown', 'alice.brown@example.com', '2023-09-30');
+
+
+----------------
+- select query -
+----------------
+SELECT * FROM employees
+WHERE hire_date > '2023-09-01';
+
+
+--------------------------------------------------
+- reconnect to the reader endpoint and try again -
+--------------------------------------------------
+PGPASSWORD=$admin_password psql -h YOUR_AURORA_READER_ENDPOINT \
+-U postgres \
+-d pluralsight
+
+CREATE TABLE fail (
+    employee_id SERIAL PRIMARY KEY,
+    first_name VARCHAR(50),
+    last_name VARCHAR(50),
+    email VARCHAR(100),
+    hire_date DATE
+);

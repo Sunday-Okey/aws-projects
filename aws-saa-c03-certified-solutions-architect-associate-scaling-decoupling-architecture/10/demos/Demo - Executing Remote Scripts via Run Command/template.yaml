@@ -1,0 +1,56 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: "Creates an EC2 IAM Role and Instance Profile to allow SSM interactions."
+Resources:
+  EC2SSMRole:
+    Type: "AWS::IAM::Role"
+    Properties:
+      RoleName: "Ec2SsmRole"
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: "Allow"
+            Principal:
+              Service: "ec2.amazonaws.com"
+            Action: "sts:AssumeRole"
+      ManagedPolicyArns:
+        - "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
+      Policies:
+        - PolicyName: "AdditionalPermissions"
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: "Allow"
+                Action:
+                  - "logs:CreateLogStream"
+                  - "logs:PutLogEvents"
+                  - "logs:CreateLogGroup"
+                  - "logs:DescribeLogStreams"
+                Resource: "arn:aws:logs:*:*:log-group:/aws/ssm/*"
+              - Effect: "Allow"
+                Action:
+                  - "logs:DescribeLogGroups"
+                Resource: "*"
+
+  EC2SSMInstanceProfile:
+    Type: "AWS::IAM::InstanceProfile"
+    Properties:
+      InstanceProfileName: "EC2SSMInstanceProfile"
+      Roles:
+        - !Ref EC2SSMRole
+
+  # S3 Resources
+  S3LoggingBucket:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Delete
+
+Parameters: {}
+Metadata: {}
+Conditions: {}
+Outputs:
+  RoleArn:
+    Description: "ARN of the created IAM Role"
+    Value: !GetAtt EC2SSMRole.Arn
+
+  InstanceProfileArn:
+    Description: "ARN of the created Instance Profile"
+    Value: !GetAtt EC2SSMInstanceProfile.Arn

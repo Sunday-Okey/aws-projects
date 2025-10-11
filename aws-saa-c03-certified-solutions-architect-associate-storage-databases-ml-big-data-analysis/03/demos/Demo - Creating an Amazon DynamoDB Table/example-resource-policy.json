@@ -1,0 +1,20 @@
+{
+    "Id": "AllowedIPOnly",
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "AllowIPmix",
+            "Effect": "Allow",
+            "Principal": "arn:aws:iam::111111111111:user/cloud_user",
+            "Action": "dynamodb:*",
+            "Resource": "*",
+            "Condition": {
+                "IpAddress": {
+                    "aws:SourceIp": [
+                        "1.1.1.1/32"
+                    ]
+                }
+            }
+        }
+    ]
+}

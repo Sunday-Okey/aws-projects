@@ -1,0 +1,20 @@
+execution:
+  - concurrency: 5
+    ramp-up: 1m
+    hold-for: 5m
+    scenario: quick-test
+
+scenarios:
+  quick-test:
+    requests:
+      # CHANGE THIS VALUE
+      - https://app.680048507123.realhandsonlabs.net/
+
+modules:
+  jmeter:
+    # YOU MIGHT NEED TO CHANGE THIS AS WELL.
+    path: /opt/homebrew/bin/jmeter
+    properties:
+      log_level: DEBUG
+  console:
+    disable: false

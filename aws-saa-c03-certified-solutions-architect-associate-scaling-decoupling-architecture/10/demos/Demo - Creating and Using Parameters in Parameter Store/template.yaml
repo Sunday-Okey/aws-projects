@@ -1,0 +1,47 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Resources:
+  # IAM User A with Systems Manager Permissions
+  UserA:
+    Type: "AWS::IAM::User"
+    Properties:
+      UserName: "UserA"
+      ManagedPolicyArns:
+        - !Ref SSMGetParametersPolicyA
+
+  # Managed Policy for User A: Get Parameters in Systems Manager
+  SSMGetParametersPolicyA:
+    Type: "AWS::IAM::ManagedPolicy"
+    Properties:
+      Description: "Policy to allow User A to get all Systems Manager parameters."
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: "Allow"
+            Action:
+              - "ssm:GetParameters"
+              - "ssm:GetParameter"
+              - "ssm:GetParametersByPath"
+            Resource: "arn:aws:ssm:*:*:parameter/dev/*"
+
+  # KMS Key for Systems Manager Parameter Decryption
+  KMSKey:
+    Type: "AWS::KMS::Key"
+    Properties:
+      Description: "KMS key for Systems Manager parameter decryption."
+      KeyPolicy:
+        Version: "2012-10-17"
+        Statement:
+          # Allow root user full access
+          - Sid: "EnableRootPermissions"
+            Effect: "Allow"
+            Principal:
+              AWS: !Sub "arn:aws:iam::${AWS::AccountId}:root"
+            Action: "kms:*"
+            Resource: "*"
+
+  # Alias for the KMS Key
+  KMSKeyAlias:
+    Type: "AWS::KMS::Alias"
+    Properties:
+      AliasName: "alias/parameters"
+      TargetKeyId: !Ref KMSKey

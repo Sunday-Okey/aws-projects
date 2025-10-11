@@ -1,0 +1,30 @@
+Hey there! Thank you so much for taking this course, I really hope it is useful in your certification journey.
+
+
+Engine: Generative
+------------------
+<speak>
+    Hey there! <break time="1s"/>Thank you so much for taking this course,
+    I really hope it is useful in your journey.
+</speak>
+
+
+
+Engine: Standard
+----------------
+<speak>
+    Hey there! Thank you so much for taking this course,
+    I <emphasis level="strong">really</emphasis> hope it is useful in your certification journey.
+</speak>
+
+
+<speak>
+    Hey there! <break time="1s"/>Thank you so much for taking this course,
+    I really hope it is useful in your <emphasis level="reduced">certification journey</emphasis>.
+</speak>
+
+
+
+Lexicon Use
+-----------
+Wow, I really like AWS, but GCP is cool, too.

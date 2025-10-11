@@ -1,0 +1,7 @@
+Hello, and thanks for signing up for my wonderful web application! I appreciate you taking the time to subscribe to this course.
+
+Here are the important URLs for the tools that you will need for this first course:
+
+- https://cidr.xyz/
+- https://www.ipchicken.com/
+- https://awspolicygen.s3.amazonaws.com/policygen.html

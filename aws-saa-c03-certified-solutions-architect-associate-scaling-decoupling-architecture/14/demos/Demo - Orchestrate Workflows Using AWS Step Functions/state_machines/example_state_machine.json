@@ -1,0 +1,71 @@
+{
+    "Comment": "Online order processing workflow",
+    "StartAt": "CheckCouponCode",
+    "States": {
+        "CheckCouponCode": {
+            "Type": "Choice",
+            "Choices": [
+                {
+                    "Variable": "$.couponCode",
+                    "IsPresent": true,
+                    "Next": "ApplyDiscount"
+                }
+            ],
+            "Default": "Pass"
+        },
+        "Pass": {
+            "Type": "Pass",
+            "Next": "SQS SendMessage",
+            "Result": {
+                "Reasoning": "No coupon code was found"
+            },
+            "ResultPath": "$.OrderUpdates"
+        },
+        "SQS SendMessage": {
+            "Type": "Task",
+            "Resource": "arn:aws:states:::sqs:sendMessage",
+            "Parameters": {
+                "MessageBody.$": "$",
+                "QueueUrl": "https://sqs.us-east-1.amazonaws.com/654654147563/test"
+            },
+            "Next": "SendOrder",
+            "ResultPath": null
+        },
+        "ApplyDiscount": {
+            "Type": "Task",
+            "Resource": "arn:aws:lambda:us-east-1:654654147563:function:apply-discount-test:$LATEST",
+            "ResultPath": "$",
+            "Next": "SendOrder"
+        },
+        "SendOrder": {
+            "Type": "Parallel",
+            "Branches": [
+                {
+                    "StartAt": "ProcessOrderLambda",
+                    "States": {
+                        "ProcessOrderLambda": {
+                            "Type": "Task",
+                            "Resource": "arn:aws:lambda:us-east-1:654654147563:function:process-order-test:$LATEST",
+                            "End": true
+                        }
+                    }
+                },
+                {
+                    "StartAt": "SNS Publish",
+                    "States": {
+                        "SNS Publish": {
+                            "Type": "Task",
+                            "Resource": "arn:aws:states:::sns:publish",
+                            "Parameters": {
+                                "Message.$": "$",
+                                "TopicArn": "arn:aws:sns:us-east-1:654654147563:test"
+                            },
+                            "End": true
+                        }
+                    }
+                }
+            ],
+            "End": true
+        }
+    }
+}

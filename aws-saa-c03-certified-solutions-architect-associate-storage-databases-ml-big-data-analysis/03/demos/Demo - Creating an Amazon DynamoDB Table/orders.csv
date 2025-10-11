@@ -1,0 +1,8 @@
+OrderId,CustomerName,OrderDate,OrderTotal,Items
+123456,John Doe,2023-10-18,299.99,"Laptop,Mouse,Keyboard"
+789012,Jane Smith,2023-10-19,499.99,"Monitor,Speakers,Webcam"
+234567,Alice Johnson,2023-10-20,159.95,"Tablet,Charger,Case"
+345678,Bob Brown,2023-10-21,249.95,"Smartphone,Earbuds,Screen Protector"
+456789,Charlie White,2023-10-22,89.99,"Headphones,Microphone,USB Cable"
+567890,Dana Black,2023-10-23,129.95,"Smartwatch,Charging Dock,Band"
+678901,Eva Green,2023-10-24,399.95,"Camera,Tripod,Memory Card"

@@ -1,0 +1,17 @@
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Effect": "Allow",
+            "Action": "s3:PutObject",
+            "Resource": "arn:aws:s3:::REPLACE_ME/*"
+        },
+        {
+            "Effect": "Allow",
+            "Action": [
+                "autoscaling:CompleteLifecycleAction"
+            ],
+            "Resource": "arn:aws:autoscaling:*:ACCOUNT_ID:autoScalingGroup:*:autoScalingGroupName/REPLACE_ME"
+        }
+    ]
+}

@@ -1,0 +1,2 @@
+Execute the following comand to generate a TLS cert:
+openssl req -x509 -newkey rsa:2048 -keyout key.pem -out cert.pem -sha256 -days 29 -nodes -subj "/C=US/ST=XX/L=MadeUp/O=MadeUp/OU=MadeUp/CN=wemadethisup.net"

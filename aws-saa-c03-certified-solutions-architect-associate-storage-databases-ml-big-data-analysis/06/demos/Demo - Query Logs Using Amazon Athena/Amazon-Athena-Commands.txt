@@ -1,0 +1,88 @@
+Amazon Athena Commands
+----------------------
+These commands are in the order they were executed within the demo.
+----------------------
+
+# Create SQL Database within Athena
+
+CREATE
+DATABASE vpc_flow_logs_db;
+
+==============================
+
+# SQL Create Table Command (Assumes you are using default version 2 fields and enabled Hive-compatible prefixes)
+
+CREATE
+EXTERNAL TABLE IF NOT EXISTS `vpc_flow_logs` (
+  version int,
+  account_id string,
+  interface_id string,
+  srcaddr string,
+  dstaddr string,
+  srcport int,
+  dstport int,
+  protocol bigint,
+  packets bigint,
+  bytes bigint,
+  start bigint,
+  `end` bigint,
+  action string,
+  log_status string
+)
+PARTITIONED BY (
+  `aws-account-id` string,
+  `aws-service` string,
+  `aws-region` string,
+  `year` string, 
+  `month` string, 
+  `day` string,
+  `hour` string
+)
+ROW FORMAT SERDE 
+  'org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe'
+STORED AS INPUTFORMAT 
+  'org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat' 
+OUTPUTFORMAT 
+  'org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat'
+LOCATION
+  's3://BUCKET_NAME/AWSLogs/'
+TBLPROPERTIES (
+  'EXTERNAL'='true', 
+  'skip.header.line.count'='1'
+  );
+
+==============================
+
+# Repair Table and Update Partitions
+
+MSCK
+REPAIR TABLE `vpc_flow_logs`;
+
+==============================
+
+# Select all data with limits
+
+SELECT *
+FROM vpc_flow_logs LIMIT 10;
+
+==============================
+
+# Select rows where dstport is 8080 with limits
+
+SELECT *
+FROM vpc_flow_logs
+WHERE dstport = 8080
+LIMIT 10;
+
+==============================
+
+# Drop the table (WARNING: This is destructive!)
+
+DROP TABLE vpc_flow_logs;
+
+==============================
+
+# Drop the database (WARNING: This is destructive!)
+
+DROP
+DATABASE vpc_flow_logs_db;

@@ -1,1 +1,39 @@
 lsblk - list mounted disk
+
+cd .ssh/ - See authorized keys
+
+ssh - 22
+
+rdp - 3389
+
+ssh-add - Add keypair to my ssh-agent on the backend
+
+eval "$(ssh-agent -s)" - start the ssh agent
+
+ssh-add -l - verify the addition
+
+ssh-add -D - Remove all identities
+
+ssh -i keypair ec2-user@ipaddress
+
+ssh ec2-user@ip -A - forward the authentication to the next host
+
+sudo su - switch to root user
+
+systemctl status amazon-ssm-agent
+
+systemctl edit amazon-ssm-agent
+
+systemctl edit amazon-ssm-agent
+
+To connect to an an ec2 instance via session manager install
+Install Session Manager Plugin: https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-working-with-install-plugin.html
+
+aws ssm start-session --target instance id
+
+ifconfig
+
+sudo mkdir /efs
+ll /nfs
+
+sudo yum update -y

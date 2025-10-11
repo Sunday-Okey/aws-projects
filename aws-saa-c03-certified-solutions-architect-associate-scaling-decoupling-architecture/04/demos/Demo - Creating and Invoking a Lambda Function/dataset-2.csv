@@ -1,0 +1,7 @@
+ProductID,ProductName,Category,Price,Stock
+1,Orange,Fruit,0.75,100
+2,Kiwi,Fruit,0.50,50
+3,Beef,Meat,10.25,100
+4,Oat Milk,Snack,2.50,70
+5,Butter,Dairy,2.00,40
+6,Salmon,Fish,15.00,60

@@ -1,0 +1,19 @@
+{
+    "Sid": "Example SNS topic policy",
+    "Effect": "Allow",
+    "Principal": {
+        "Service": "s3.amazonaws.com"
+    },
+    "Action": [
+        "SNS:Publish"
+    ],
+    "Resource": "YOUR_TOPIC_ARN",
+    "Condition": {
+        "ArnLike": {
+            "aws:SourceArn": "arn:aws:s3:::YOUR_BUCKET_NAME"
+        },
+        "StringEquals": {
+            "aws:SourceAccount": "YOUR_AWS_ACCOUNT_ID"
+        }
+    }
+}
