@@ -1,0 +1,21 @@
+# Demo: Capture Logs and Metrics in Amazon CloudWatch
+
+-> Install the CloudWatch Agent via User Data
+#!/bin/bash
+sudo yum update
+sudo yum install amazon-cloudwatch-agent -y
+
+-> Run the CloudWatch agent configuration wizard
+sudo /opt/aws/amazon-cloudwatch-agent/bin/amazon-cloudwatch-agent-config-wizard
+
+--> File log to monitor
+/opt/application.log
+
+-> Run the agent
+sudo /opt/aws/amazon-cloudwatch-agent/bin/amazon-cloudwatch-agent-ctl -a fetch-config -m ec2 -s -c file:/opt/aws/amazon-cloudwatch-agent/bin/config.json
+
+-> Create bash script for creating log files and execute script
+cd
+vim random_text.sh
+chmod +x random_text.sh
+sudo ./random_text.sh

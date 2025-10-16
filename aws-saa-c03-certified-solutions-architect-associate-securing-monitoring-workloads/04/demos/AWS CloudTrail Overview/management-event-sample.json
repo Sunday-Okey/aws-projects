@@ -1,0 +1,61 @@
+{
+    "eventVersion": "1.10",
+    "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAYSMADEUP7LSCI67",
+        "arn": "arn:aws:iam::ACCOUNT_ID_HERE:user/cloud_user",
+        "accountId": "ACCOUNT_ID_HERE",
+        "accessKeyId": "ACCESSKEYHERE",
+        "userName": "cloud_user",
+        "sessionContext": {
+            "attributes": {
+                "creationDate": "2025-03-25T15:12:34Z",
+                "mfaAuthenticated": "false"
+            }
+        }
+    },
+    "eventTime": "2025-03-25T15:15:06Z",
+    "eventSource": "sqs.amazonaws.com",
+    "eventName": "CreateQueue",
+    "awsRegion": "us-east-1",
+    "sourceIPAddress": "SOURCE_IP_ADDRESS",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36 Edg/134.0.0.0",
+    "requestParameters": {
+        "queueName": "MySQSQueue",
+        "attributes": {
+            "Policy": "{\"Version\":\"2012-10-17\",\"Id\":\"__default_policy_ID\",\"Statement\":[{\"Sid\":\"__owner_statement\",\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"ACCOUNT_ID_HERE\"},\"Action\":[\"SQS:*\"],\"Resource\":\"arn:aws:sqs:us-east-1:ACCOUNT_ID_HERE:MySQSQueue\"}]}",
+            "ReceiveMessageWaitTimeSeconds": "0",
+            "SqsManagedSseEnabled": "true",
+            "DelaySeconds": "0",
+            "KmsMasterKeyId": "",
+            "RedrivePolicy": "",
+            "MessageRetentionPeriod": "86400",
+            "MaximumMessageSize": "262144",
+            "VisibilityTimeout": "30",
+            "RedriveAllowPolicy": ""
+        }
+    },
+    "responseElements": {
+        "queueUrl": "https://sqs.us-east-1.amazonaws.com/ACCOUNT_ID_HERE/MySQSQueue"
+    },
+    "requestID": "6b698443-f74b-5273-b3e4-e41f3df11e33",
+    "eventID": "862a9d64-5fed-4926-ba69-011e3701069f",
+    "readOnly": false,
+    "resources": [
+        {
+            "accountId": "ACCOUNT_ID_HERE",
+            "type": "AWS::SQS::Queue",
+            "ARN": "arn:aws:sqs:us-east-1:ACCOUNT_ID_HERE:MySQSQueue"
+        }
+    ],
+    "eventType": "AwsApiCall",
+    "managementEvent": true,
+    "recipientAccountId": "ACCOUNT_ID_HERE",
+    "eventCategory": "Management",
+    "tlsDetails": {
+        "tlsVersion": "TLSv1.3",
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "clientProvidedHostHeader": "sqs.us-east-1.amazonaws.com"
+    },
+    "sessionCredentialFromConsole": "true"
+}
